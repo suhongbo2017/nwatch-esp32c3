@@ -1,4 +1,6 @@
 # NWatch ESP32-C3 网页安装器 — 6.7.2
+<img width="1280" height="1280" alt="image" src="https://github.com/user-attachments/assets/0b4c90b7-285b-4620-81f6-6cac748c5937" />
+
 
 基于 ESP Web Tools 的静态网页，用于直接把 NWatch 安装到 ESP32-C3 Super Mini。
 
