@@ -5,9 +5,9 @@
   <meta name="theme-color" content="#050806" />
   <meta name="description" content="在浏览器中安装 NWatch ESP32-C3：OLED 表盘和 iPhone ANCS 通知。" />
   <title>NWatch C3 — 网页安装器</title>
-  <link rel="stylesheet" href="styles.css?v=6.7.5-zh" />
+  <link rel="stylesheet" href="styles.css?v=6.7.6-zh" />
   <script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js?module"></script>
-  <script src="app.js?v=6.7.5-zh" defer></script>
+  <script src="app.js?v=6.7.6-zh" defer></script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -42,11 +42,11 @@
       <div class="section-intro">
         <p class="eyebrow" data-i18n="installEyebrow"><span></span> 网页烧录</p>
         <h2 data-i18n="installTitle">连接 USB。<br />在网页中烧录。</h2>
-        <p data-i18n="installLead">请使用桌面版 Chrome 或 Edge 以及 USB 数据线。6.7.5 版支持在安装页填写 WiFi 并随固件写入，开机自动对时；保留中文界面、原生 NimBLE 和 400 ms 长按 Back。</p>
+        <p data-i18n="installLead">请使用桌面版 Chrome 或 Edge 以及 USB 数据线。6.7.6 版支持在安装页填写 WiFi 并随固件写入，开机自动对时；保留中文界面、原生 NimBLE 和 400 ms 长按 Back。</p>
         <div class="browser-note" id="browser-note" role="status"><span class="status-dot"></span><span id="browser-message">正在检查 Web Serial…</span></div>
       </div>
       <div class="installer-card">
-        <div class="card-head"><div><p data-i18n="releaseLabel">最新版本</p><h3>NWatch C3 · 6.7.5</h3></div><span class="verified">NATIVE BLE</span></div>
+        <div class="card-head"><div><p data-i18n="releaseLabel">最新版本</p><h3>NWatch C3 · 6.7.6</h3></div><span class="verified">NATIVE BLE</span></div>
         <div class="firmware-meta"><div><span data-i18n="targetLabel">目标设备</span><strong>ESP32-C3</strong></div><div><span>Flash</span><strong>4 MB · DIO</strong></div><div><span data-i18n="backLabel">长按返回</span><strong>GPIO20 · 400 ms</strong></div></div>
         <ol class="steps">
           <li><span>01</span><p data-i18n="step1"><strong>连接设备</strong>关闭串口监视器，然后用 USB 数据线连接 ESP32-C3。</p></li>
@@ -62,12 +62,12 @@
           </div>
           <p class="wifi-form-hint" id="wifi-form-hint" data-i18n="wifiFormHint">填好后直接点“连接并安装固件”，凭据随固件一起写入；安装后约 10 秒自动对时。留空则跳过。</p>
         </div>
-        <esp-web-install-button manifest="manifest.json?v=6.7.5-zh">
+        <esp-web-install-button manifest="manifest.json?v=6.7.6-zh">
           <button class="flash-button" slot="activate"><span class="flash-icon" aria-hidden="true">⌁</span><span data-i18n="flashAction">连接并安装固件</span><span class="arrow" aria-hidden="true">→</span></button>
           <div class="unsupported" slot="unsupported" data-i18n="unsupported">此浏览器不支持 Web Serial。请使用桌面版 Chrome 或 Edge。</div>
           <div class="unsupported" slot="not-allowed" data-i18n="httpsRequired">Web Serial 需要 HTTPS。请访问 GitHub Pages 网站，而不是直接打开本地文件。</div>
         </esp-web-install-button>
-        <p class="source-download"><a href="downloads/nwatch-esp32c3-stage6.7.5-source.zip" download data-i18n="sourceDownload">下载源代码 ↓</a></p>
+        <p class="source-download"><a href="downloads/nwatch-esp32c3-stage6.7.6-source.zip" download data-i18n="sourceDownload">下载源代码 ↓</a></p>
         <p class="install-safety" data-i18n="preserveNote">分段烧录，避免覆盖 NVS。不要勾选“Erase device”，以保留 6.7 / 6.7.1 的设置和配对信息。</p>
         <details><summary data-i18n="helpTitle">找不到设备？</summary><p data-i18n="helpBody">关闭串口监视器。按住 BOOT，按一下并松开 RESET，再松开 BOOT，然后重新连接。</p></details>
         <details><summary data-i18n="wifiTitle">自动对时（可选）</summary><p data-i18n="wifiBody">上电时按住中键进入串口模式（115200）。输入 wifi ssid &lt;名称&gt;、wifi pass &lt;密码&gt;，再输入 wifi sync。手表会在开机和每 24 小时通过 WiFi 对时；无 WiFi 时继续使用 DS3231 或手动时间。时区默认 +8，可用 tz &lt;小时&gt; 修改。</p></details>
