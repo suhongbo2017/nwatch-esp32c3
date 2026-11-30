@@ -1,4 +1,4 @@
-# NWatch ESP32-C3 网页安装器 — 6.7.2
+# NWatch ESP32-C3 网页安装器 — 6.7.3
 <img width="1280" height="1280" alt="image" src="https://github.com/user-attachments/assets/0b4c90b7-285b-4620-81f6-6cac748c5937" />
 
 
@@ -16,26 +16,43 @@ python3 -m http.server 4173
 
 把本目录全部内容放到 `main` 分支，然后在 **Settings → Pages → Deploy from a branch → main / root** 选择部署。
 
-## 固件 6.7.2
+## 固件 6.7.3
 
 - 芯片：ESP32-C3
-- GPIO20 长按返回：**400 ms**，为原 200 ms 的两倍，按住即触发。
-- 保留原生 NimBLE、现有界面和低功耗设置（80MHz、-6dBm、modem sleep、约 24FPS 上限、有界的 OLED 配对/服务发现静默窗口）。
-- 安装器使用 `firmware/` 下带版本前缀的独立文件：bootloader 位于 0x0，partitions 位于 0x8000，OTA 选择器位于 0xe000，应用位于 0x10000。这些分区不会覆盖 0x9000–0xdfff 的 NVS。
-- **保持 “Erase device” 不勾选**，以保留设置和配对信息。manifest 有意弹出该确认框：当 Improv 不可用时，ESP Web Tools 的 false 选项会默认擦除。不要把该标志改成 false 来隐藏提示。
-- 仅更新应用的手动方式：把 `firmware/nwatch-esp32c3-stage6.7.2-app-only.bin` 写到 **0x10000**，绝不能写 0x0；DIO、40MHz、4MB、不执行 Erase All。
-- 保留可用的 6.7/6.7.1 NimBLE 配对。从旧 Bluedroid 固件迁移时，可能需要在 iPhone 上“忽略此设备”，并在手表上执行一次 Reset Pairing。
-- 源码：`downloads/nwatch-esp32c3-stage6.7.2-source.zip`（PlatformIO 工程、sdkconfig、表盘资源、测试、GPL 许可证）。安装按钮下方有小链接。
-- 5.30 旧构建仍然归档保留，但页面不再提供、manifest 也不再选择它们。其合并镜像的填充数据会覆盖 NVS。
+- 新增简体中文手表界面：菜单、设置、诊断、连接状态、通知与表盘文字均为中文；
+  12×12 字模来自 Ark Pixel 12px（OFL-1.1），覆盖 ASCII 与完整 GB2312，构建时无需联网。
+  少量 GB2312 生僻字不在该字体内，会显示为 `?`。
+- iPhone 通知按 UTF-8 解码后用中文字模渲染，不再丢弃中文；正文按字宽自动换行。
+- GPIO20 长按返回：**400 ms**，按住即触发。
+- 保留原生 NimBLE、NVS 设置与配对、配对时 OLED 静默窗口、80MHz、-6dBm、
+  modem sleep 与约 24FPS 上限。
+- 安装器使用 `firmware/` 下带版本前缀的独立文件：bootloader 位于 0x0，partitions 位于 0x8000，
+  OTA 选择器位于 0xe000，应用位于 0x10000。这些分区不会覆盖 0x9000–0xdfff 的 NVS。
+- **保持 “Erase device” 不勾选**，以保留设置和配对信息。manifest 有意弹出该确认框：
+  当 Improv 不可用时，ESP Web Tools 的 false 选项会默认擦除。不要把该标志改成 false 来隐藏提示。
+- 仅更新应用的手动方式：把 `firmware/nwatch-esp32c3-stage6.7.3-app-only.bin` 写到 **0x10000**，
+  绝不能写 0x0；DIO、40MHz、4MB、不执行 Erase All。
+- 保留可用的 6.7/6.7.1 NimBLE 配对。从旧 Bluedroid 固件迁移时，可能需要在 iPhone 上
+  “忽略此设备”，并在手表上执行一次 Reset Pairing。
+- 源码：`downloads/nwatch-esp32c3-stage6.7.3-source.zip`（PlatformIO 工程、字模、生成脚本、
+  sdkconfig、测试、OFL 字体许可证、GPL 许可证）。安装按钮下方有小链接。
+- 6.7.2 与 5.30 旧构建仍然归档保留，但页面不再提供、manifest 也不再选择它们。
 
 ## 语言
 
-简体中文是所有访客的默认语言，与时区无关。`zh`、`en`、`vi` 三套词典位于 `app.js`；`index.html` 内置中文文本作为无 JS 时的可读回退，并设置 `lang="zh-CN"`。中文/EN/VI 按钮按“中文 → English → Tiếng Việt”循环，并把选择保存在浏览器 localStorage。localStorage 被禁用不影响切换。不请求地理位置，也不请求外部定位服务。ESP Web Tools 自带对话框仍为其上游语言；站点及说明为三语。
+网站：简体中文是所有访客的默认语言，与时区无关。`zh`、`en`、`vi` 三套词典位于 `app.js`；
+`index.html` 内置中文文本作为无 JS 时的可读回退，并设置 `lang="zh-CN"`。中文/EN/VI 按钮按
+“中文 → English → Tiếng Việt”循环，并把选择保存在浏览器 localStorage。localStorage 被禁用
+不影响切换。不请求地理位置，也不请求外部定位服务。ESP Web Tools 自带对话框仍为其上游语言。
+
+手表：6.7.3 固件只有中文界面（上一版为英文），字模与文案随固件编译，与网站语言无关。
 
 ## 验证
 
-`node site.test.cjs` 校验中文默认与已保存的覆盖项、zh/en/vi 翻译覆盖及无 JS 回退、本地下载路径，以及避开 NVS 的扇区对齐烧录区间。
-固件构建通过；6.7.1 的重连已由用户确认，但 6.7.2 尚未进行真机烧录/长按返回的硬件测试。
+`node site.test.cjs` 校验中文默认与已保存的覆盖项、zh/en/vi 翻译覆盖及无 JS 回退、本地下载路径，
+以及避开 NVS 的扇区对齐烧录区间。
+固件构建通过（Flash 60.6%），中文界面用 128×64 逐屏渲染校验过排版；6.7.1 的重连已由用户确认，
+但 6.7.3 尚未进行真机烧录、显示效果与长按返回的硬件测试。
 
 ## 致谢
 

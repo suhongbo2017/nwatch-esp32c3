@@ -1,6 +1,6 @@
 {
   "name": "NWatch ESP32-C3",
-  "version": "6.7.2",
+  "version": "6.7.3",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -9,19 +9,19 @@
       "improv": false,
       "parts": [
         {
-          "path": "firmware/nwatch-esp32c3-stage6.7.2-bootloader.bin",
+          "path": "firmware/nwatch-esp32c3-stage6.7.3-bootloader.bin",
           "offset": 0
         },
         {
-          "path": "firmware/nwatch-esp32c3-stage6.7.2-partitions.bin",
+          "path": "firmware/nwatch-esp32c3-stage6.7.3-partitions.bin",
           "offset": 32768
         },
         {
-          "path": "firmware/nwatch-esp32c3-stage6.7.2-ota.bin",
+          "path": "firmware/nwatch-esp32c3-stage6.7.3-ota.bin",
           "offset": 57344
         },
         {
-          "path": "firmware/nwatch-esp32c3-stage6.7.2-app-only.bin",
+          "path": "firmware/nwatch-esp32c3-stage6.7.3-app-only.bin",
           "offset": 65536
         }
       ]
