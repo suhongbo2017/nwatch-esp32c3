@@ -28,10 +28,10 @@ for (const [key, value] of Object.entries(chinese)) {
 }
 assert.equal((html.match(/download data-i18n="sourceDownload"/g)||[]).length,1);
 assert.ok(!html.includes('id="source"'));
-for (const asset of ['app.js?v=6.7.3','styles.css?v=6.7.3','manifest.json?v=6.7.3']) assert.ok(html.includes(asset), `Missing cache version: ${asset}`);
+for (const asset of ['app.js?v=6.7.4','styles.css?v=6.7.4','manifest.json?v=6.7.4']) assert.ok(html.includes(asset), `Missing cache version: ${asset}`);
 assert.ok(html.indexOf('class="source-download"') > html.indexOf('</esp-web-install-button>'));
 const manifest = JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
-assert.equal(manifest.version,'6.7.3');
+assert.equal(manifest.version,'6.7.4');
 // ESP Web Tools false skips the prompt by erasing; true presents an unchecked checkbox.
 assert.equal(manifest.new_install_prompt_erase,true);
 for (const part of manifest.builds[0].parts) {
