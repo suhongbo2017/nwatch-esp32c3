@@ -1,56 +1,41 @@
-# NWatch ESP32-C3 Web Installer — 6.7.2
+# NWatch ESP32-C3 网页安装器 — 6.7.2
 
-Trang web tĩnh để cài NWatch cho ESP32-C3 Super Mini trực tiếp bằng ESP Web Tools.
+基于 ESP Web Tools 的静态网页，用于直接把 NWatch 安装到 ESP32-C3 Super Mini。
 
-## Chạy cục bộ
+## 本地运行
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Mở `http://localhost:4173`. Web Serial hoạt động trên localhost hoặc HTTPS; bản triển khai chính nên dùng GitHub Pages.
+打开 `http://localhost:4173`。Web Serial 仅在 localhost 或 HTTPS 下可用；正式部署请使用 GitHub Pages。
 
-## Triển khai GitHub Pages
+## 部署到 GitHub Pages
 
-Đưa toàn bộ nội dung thư mục này lên nhánh `main`, sau đó chọn **Settings → Pages → Deploy from a branch → main / root**.
+把本目录全部内容放到 `main` 分支，然后在 **Settings → Pages → Deploy from a branch → main / root** 选择部署。
 
-## Firmware 6.7.2
+## 固件 6.7.2
 
-- Chip: ESP32-C3
-- GPIO20 Back hold: **400 ms**, doubled from 200 ms. Triggers while held.
-- Native NimBLE + existing UI and low-power settings retained (80MHz, -6dBm,
-  modem sleep, ~24FPS cap and bounded OLED pairing/discovery quiet window).
-- Installer uses separate version-prefixed files in `firmware/`: bootloader at 0x0,
-  partitions at 0x8000, OTA selector at 0xe000, application at 0x10000.
-  These parts do not overwrite NVS at 0x9000–0xdfff.
-- **Leave "Erase device" UNCHECKED** to retain settings/bonds. The manifest
-  deliberately prompts: ESP Web Tools' false option would erase by default
-  when Improv is unavailable. Do not change this flag to false to hide it.
-- Manual app-only update: `firmware/nwatch-esp32c3-stage6.7.2-app-only.bin`
-  at **0x10000**, never 0x0; DIO, 40MHz, 4MB, no Erase All.
-- Keep a working 6.7/6.7.1 NimBLE pairing. Migration from older Bluedroid ROMs
-  may require Forget on iPhone and Reset Pairing on watch once.
-- Source: `downloads/nwatch-esp32c3-stage6.7.2-source.zip` (PlatformIO project,
-  sdkconfig, watch assets, tests, GPL license). Small link under install button.
-- Legacy 5.30 artifacts remain archived, but are no longer offered by the page
-  or selected by the manifest. Their merged-image padding overwrites NVS.
+- 芯片：ESP32-C3
+- GPIO20 长按返回：**400 ms**，为原 200 ms 的两倍，按住即触发。
+- 保留原生 NimBLE、现有界面和低功耗设置（80MHz、-6dBm、modem sleep、约 24FPS 上限、有界的 OLED 配对/服务发现静默窗口）。
+- 安装器使用 `firmware/` 下带版本前缀的独立文件：bootloader 位于 0x0，partitions 位于 0x8000，OTA 选择器位于 0xe000，应用位于 0x10000。这些分区不会覆盖 0x9000–0xdfff 的 NVS。
+- **保持 “Erase device” 不勾选**，以保留设置和配对信息。manifest 有意弹出该确认框：当 Improv 不可用时，ESP Web Tools 的 false 选项会默认擦除。不要把该标志改成 false 来隐藏提示。
+- 仅更新应用的手动方式：把 `firmware/nwatch-esp32c3-stage6.7.2-app-only.bin` 写到 **0x10000**，绝不能写 0x0；DIO、40MHz、4MB、不执行 Erase All。
+- 保留可用的 6.7/6.7.1 NimBLE 配对。从旧 Bluedroid 固件迁移时，可能需要在 iPhone 上“忽略此设备”，并在手表上执行一次 Reset Pairing。
+- 源码：`downloads/nwatch-esp32c3-stage6.7.2-source.zip`（PlatformIO 工程、sdkconfig、表盘资源、测试、GPL 许可证）。安装按钮下方有小链接。
+- 5.30 旧构建仍然归档保留，但页面不再提供、manifest 也不再选择它们。其合并镜像的填充数据会覆盖 NVS。
 
-## Language
+## 语言
 
-Vietnamese by default for `Asia/Ho_Chi_Minh` / `Asia/Saigon`; English for other
-time zones or unavailable zone. VI/EN button overrides and persists in browser
-localStorage. Storage being blocked does not disable the switch. No geolocation
-or external location request. The bundled ESP Web Tools dialog remains in its
-upstream language; the surrounding site/instructions are bilingual.
+简体中文是所有访客的默认语言，与时区无关。`zh`、`en`、`vi` 三套词典位于 `app.js`；`index.html` 内置中文文本作为无 JS 时的可读回退，并设置 `lang="zh-CN"`。中文/EN/VI 按钮按“中文 → English → Tiếng Việt”循环，并把选择保存在浏览器 localStorage。localStorage 被禁用不影响切换。不请求地理位置，也不请求外部定位服务。ESP Web Tools 自带对话框仍为其上游语言；站点及说明为三语。
 
-## Verification
+## 验证
 
-`node site.test.cjs` checks translation coverage, time-zone defaults,
-overrides, local download paths and sector-aligned flash ranges avoiding NVS.
-Firmware build passed; 6.7.1 reconnect was confirmed by the user, but no device
-flash/Back-hold hardware test has been performed for 6.7.2.
+`node site.test.cjs` 校验中文默认与已保存的覆盖项、zh/en/vi 翻译覆盖及无 JS 回退、本地下载路径，以及避开 NVS 的扇区对齐烧录区间。
+固件构建通过；6.7.1 的重连已由用户确认，但 6.7.2 尚未进行真机烧录/长按返回的硬件测试。
 
-## Credits
+## 致谢
 
-- Original NWatch: Zak Kemble
-- ESP32-C3 rebuild: Huy Vector
+- 原始 NWatch：Zak Kemble
+- ESP32-C3 重制：Huy Vector
