@@ -28,11 +28,11 @@ for (const [key, value] of Object.entries(chinese)) {
 }
 assert.equal((html.match(/download data-i18n="sourceDownload"/g)||[]).length,1);
 assert.ok(!html.includes('id="source"'));
-for (const asset of ['app.js?v=6.7.6','styles.css?v=6.7.6','manifest.json?v=6.7.6']) assert.ok(html.includes(asset), `Missing cache version: ${asset}`);
+for (const asset of ['app.js?v=6.7.7','styles.css?v=6.7.7','manifest.json?v=6.7.7']) assert.ok(html.includes(asset), `Missing cache version: ${asset}`);
 assert.ok(html.indexOf('class="source-download"') > html.indexOf('</esp-web-install-button>'));
 assert.ok(html.includes('id="wifi-form"') && html.includes('id="wifi-ssid"'), 'WiFi form missing');
 // WiFi config written through the installer: 4 KB cfg partition at 0x290000.
-assert.equal(SITE_VERSION,'6.7.6');
+assert.equal(SITE_VERSION,'6.7.7');
 const cfg = wifiCfgBytes('Test','password8',8);
 assert.ok(cfg instanceof Uint8Array && cfg.length===4096);
 assert.deepEqual([...cfg.slice(0,4)],[0x4E,0x57,0x43,0x46]);
@@ -48,13 +48,13 @@ assert.equal(wifiCfgBytes('nw', 'short', 8), null);
 assert.equal(wifiCfgBytes('nw', '', -13), null);
 assert.equal(wifiCfgBytes('nw', '', 14.5), null);
 const wifiManifest = buildInstallManifest('blob:wifi');
-assert.equal(wifiManifest.version,'6.7.6');
+assert.equal(wifiManifest.version,'6.7.7');
 assert.equal(wifiManifest.builds[0].parts.length,5);
 assert.equal(wifiManifest.builds[0].parts[4].offset,WIFI_CFG_OFFSET);
 assert.ok(wifiManifest.builds[0].parts[4].path.startsWith('blob:'));
 assert.equal(buildInstallManifest().builds[0].parts.length,4);
 const manifest = JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
-assert.equal(manifest.version,'6.7.6');
+assert.equal(manifest.version,'6.7.7');
 // ESP Web Tools false skips the prompt by erasing; true presents an unchecked checkbox.
 assert.equal(manifest.new_install_prompt_erase,true);
 for (const part of manifest.builds[0].parts) {
