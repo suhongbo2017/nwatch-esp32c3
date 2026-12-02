@@ -325,6 +325,8 @@ downloads/                  源码 zip
 
 ## 18. 版本历史
 
+完整逐版本改动见 [CHANGELOG.md](CHANGELOG.md)。
+
 | 版本 | 主要内容 |
 |---|---|
 | 6.7.2 | 原始英文固件 + 网页安装器（VI/EN） |
