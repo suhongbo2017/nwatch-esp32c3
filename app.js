@@ -5,7 +5,7 @@ const chinese = {
   heroLead: '直接在浏览器中把 NWatch 安装到 ESP32-C3 Super Mini。支持 OLED 表盘、动态表盘、DS3231 实时时钟，以及通过低功耗蓝牙接收 iPhone 通知。',
   heroAction: '安装固件 <span>→</span>', specs: '主要规格', rtcLabel: '实时时钟', watchPreview: 'NWatch 界面预览', previewCaption: '<span>●</span> OLED 效果预览 / 128 × 64',
   installEyebrow: '<span></span> 网页烧录', installTitle: '连接 USB。<br />在网页中烧录。',
-  installLead: '请使用桌面版 Chrome 或 Edge 以及 USB 数据线。6.7.10 版支持在安装页填写 WiFi 并随固件写入，开机自动对时；保留中文界面、原生 NimBLE 和 400 ms 长按 Back。',
+  installLead: '请使用桌面版 Chrome 或 Edge 以及 USB 数据线。6.7.11 版支持在安装页填写 WiFi 并随固件写入，开机自动对时；保留中文界面、原生 NimBLE 和 400 ms 长按 Back。',
   releaseLabel: '最新版本', targetLabel: '目标设备', backLabel: '长按返回',
   step1: '<strong>连接设备</strong>关闭串口监视器，然后用 USB 数据线连接 ESP32-C3。',
   step2: '<strong>选择 USB 端口</strong>点击下方按钮，选择 USB/JTAG 或 ESP32 端口。',
@@ -32,7 +32,7 @@ const vietnamese = {
   heroLead: 'Cài NWatch lên ESP32-C3 Super Mini ngay trong trình duyệt. Giao diện OLED, mặt đồng hồ động, RTC DS3231 và thông báo iPhone qua Bluetooth LE.',
   heroAction: 'Cài firmware <span>→</span>', specs: 'Thông số chính', rtcLabel: 'Đồng hồ thời gian thực', watchPreview: 'Mô phỏng đồng hồ NWatch', previewCaption: '<span>●</span> MÔ PHỎNG OLED / 128 × 64',
   installEyebrow: '<span></span> NẠP ROM TRỰC TUYẾN', installTitle: 'Kết nối USB.<br />Nạp ngay trên web.',
-  installLead: 'Dùng Chrome hoặc Edge trên máy tính và cáp USB truyền dữ liệu. Bản 6.7.10 cho phép nhập WiFi ngay trên trang và ghi cùng firmware để tự đồng bộ giờ; giữ giao diện tiếng Trung, NimBLE và nút Back 400 ms.',
+  installLead: 'Dùng Chrome hoặc Edge trên máy tính và cáp USB truyền dữ liệu. Bản 6.7.11 cho phép nhập WiFi ngay trên trang và ghi cùng firmware để tự đồng bộ giờ; giữ giao diện tiếng Trung, NimBLE và nút Back 400 ms.',
   releaseLabel: 'PHIÊN BẢN MỚI NHẤT', targetLabel: 'Thiết bị', backLabel: 'Giữ để Back',
   step1: '<strong>Kết nối thiết bị</strong>Đóng Serial Monitor rồi cắm ESP32-C3 bằng cáp USB data.',
   step2: '<strong>Chọn cổng USB</strong>Nhấn nút bên dưới và chọn cổng USB/JTAG hoặc ESP32.',
@@ -59,7 +59,7 @@ const english = {
   heroLead: 'Install NWatch on your ESP32-C3 Super Mini directly from your browser. OLED watch faces, animations, DS3231 RTC and iPhone notifications over Bluetooth LE.',
   heroAction: 'Install firmware <span>→</span>', specs: 'Hardware specifications', rtcLabel: 'Real-time clock', watchPreview: 'NWatch interface preview', previewCaption: '<span>●</span> OLED CONCEPT / 128 × 64',
   installEyebrow: '<span></span> WEB FLASHER', installTitle: 'Connect USB.<br />Flash in your browser.',
-  installLead: 'Use desktop Chrome or Edge and a USB data cable. Version 6.7.10 lets you enter WiFi details on this page and flash them with the firmware for automatic time sync, keeping the Chinese UI, native NimBLE and the 400 ms Back hold.',
+  installLead: 'Use desktop Chrome or Edge and a USB data cable. Version 6.7.11 lets you enter WiFi details on this page and flash them with the firmware for automatic time sync, keeping the Chinese UI, native NimBLE and the 400 ms Back hold.',
   releaseLabel: 'LATEST RELEASE', targetLabel: 'Target', backLabel: 'Hold for Back',
   step1: '<strong>Connect your device</strong>Close Serial Monitor, then connect the ESP32-C3 with a USB data cable.',
   step2: '<strong>Select the USB port</strong>Click below and choose the USB/JTAG or ESP32 port.',
@@ -90,7 +90,7 @@ function chooseLanguage(saved) {
 
 const WIFI_CFG_OFFSET = 0x290000;
 const WIFI_CFG_SIZE = 4096;
-const SITE_VERSION = '6.7.10';
+const SITE_VERSION = '6.7.11';
 function crc32(bytes) {
   let c = 0xFFFFFFFF;
   for (const byte of bytes) {
