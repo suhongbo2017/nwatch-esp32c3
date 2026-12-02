@@ -4,6 +4,8 @@
 
 基于 ESP Web Tools 的静态网页，用于直接把 NWatch 安装到 ESP32-C3 Super Mini。
 
+> 交接文档（硬件、构建、烧录、已知问题）：[HANDOVER.md](HANDOVER.md)
+
 ## 本地运行
 
 ```bash
