@@ -72,6 +72,7 @@ nav a:hover, .github-link:hover { color: var(--lime); }
 .wifi-fields select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 15px) 16px, calc(100% - 10px) 16px; background-size: 5px 5px; background-repeat: no-repeat; }
 .wifi-fields input:focus, .wifi-fields select:focus { outline: none; border-color: var(--lime); }
 .wifi-form-hint { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+.wifi-form-note { margin: 10px 0 0; color: #b7c1b9; font-size: 11px; border-left: 2px solid var(--line); padding-left: 8px; }
 @media (max-width: 600px) { .wifi-form { margin-inline: 22px; } .wifi-fields { grid-template-columns: 1fr; } }
 
 .hero { min-height: 730px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; padding-block: 84px 70px; }
