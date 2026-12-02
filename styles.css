@@ -66,10 +66,11 @@ nav a:hover, .github-link:hover { color: var(--lime); }
 .install-safety { margin: 0 30px 22px; color: var(--muted); font-size: 12px; }
 .wifi-form { margin: 0 30px 20px; padding: 16px; border: 1px solid #1f2a22; background: #080d09; }
 .wifi-form-title { margin: 0 0 10px; color: var(--lime); font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-.wifi-fields { display: grid; grid-template-columns: 1fr 1fr .7fr; gap: 10px; }
+.wifi-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .wifi-fields label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
-.wifi-fields input { width: 100%; min-height: 38px; padding: 7px 9px; border: 1px solid var(--line); background: #050806; color: var(--ink); font: 12px var(--mono); }
-.wifi-fields input:focus { outline: none; border-color: var(--lime); }
+.wifi-fields input, .wifi-fields select { width: 100%; min-height: 38px; padding: 7px 9px; border: 1px solid var(--line); background: #050806; color: var(--ink); font: 12px var(--mono); }
+.wifi-fields select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 15px) 16px, calc(100% - 10px) 16px; background-size: 5px 5px; background-repeat: no-repeat; }
+.wifi-fields input:focus, .wifi-fields select:focus { outline: none; border-color: var(--lime); }
 .wifi-form-hint { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
 @media (max-width: 600px) { .wifi-form { margin-inline: 22px; } .wifi-fields { grid-template-columns: 1fr; } }
 
